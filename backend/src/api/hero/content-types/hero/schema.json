@@ -5,13 +5,16 @@
     "singularName": "hero",
     "pluralName": "heroes",
     "displayName": "Hero Section",
-    "description": "Pengaturan cover gambar Hero di Beranda"
+    "description": "Pengaturan konten dan cover gambar Hero di Beranda"
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
     "title": {
       "type": "string"
     },
@@ -29,6 +32,22 @@
       "multiple": true,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "imageAlt": {
+      "type": "string"
+    },
+    "imagePosition": {
+      "type": "string",
+      "default": "center 38%"
+    },
+    "noteTitle": {
+      "type": "string"
+    },
+    "noteSubtitle": {
+      "type": "string"
+    },
+    "badge": {
+      "type": "string"
     }
   }
 }

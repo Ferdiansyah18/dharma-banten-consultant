@@ -446,6 +446,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
   collectionName: 'articles';
   info: {
+    description: 'Artikel wawasan untuk situs Dharma Banten';
     displayName: 'Article';
     pluralName: 'articles';
     singularName: 'article';
@@ -454,14 +455,22 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    category: Schema.Attribute.Enumeration<['HR', 'Legal', 'Talenta']>;
-    coverImage: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
+    authorName: Schema.Attribute.String;
+    authorRole: Schema.Attribute.String;
+    category: Schema.Attribute.Enumeration<['HR', 'Legal', 'Talenta']> &
+      Schema.Attribute.Required;
+    closing: Schema.Attribute.JSON;
+    coverImage: Schema.Attribute.Media<'images'>;
+    coverImageAlt: Schema.Attribute.String;
+    coverImageCaption: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    excerpt: Schema.Attribute.Text;
+    excerpt: Schema.Attribute.Text & Schema.Attribute.Required;
+    imagePosition: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'center 40%'>;
+    intro: Schema.Attribute.JSON;
+    keyTakeaways: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -471,8 +480,10 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     published: Schema.Attribute.Date;
     publishedAt: Schema.Attribute.DateTime;
     readingTime: Schema.Attribute.String;
-    slug: Schema.Attribute.UID<'title'>;
-    title: Schema.Attribute.String;
+    relatedSlugs: Schema.Attribute.JSON;
+    sections: Schema.Attribute.Component<'article.section', true>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -525,7 +536,7 @@ export interface ApiConsultationConsultation
 export interface ApiHeroHero extends Struct.SingleTypeSchema {
   collectionName: 'heroes';
   info: {
-    description: 'Pengaturan cover gambar Hero di Beranda';
+    description: 'Pengaturan konten dan cover gambar Hero di Beranda';
     displayName: 'Hero Section';
     pluralName: 'heroes';
     singularName: 'hero';
@@ -534,14 +545,21 @@ export interface ApiHeroHero extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    badge: Schema.Attribute.String;
     coverImage: Schema.Attribute.Media<'images'>;
     coverImages: Schema.Attribute.Media<'images', true>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    eyebrow: Schema.Attribute.String;
+    imageAlt: Schema.Attribute.String;
+    imagePosition: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'center 38%'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::hero.hero'> &
       Schema.Attribute.Private;
+    noteSubtitle: Schema.Attribute.String;
+    noteTitle: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     subtitle: Schema.Attribute.Text;
     title: Schema.Attribute.String;

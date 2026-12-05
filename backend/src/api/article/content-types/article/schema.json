@@ -4,7 +4,8 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Article"
+    "displayName": "Article",
+    "description": "Artikel wawasan untuk situs Dharma Banten"
   },
   "options": {
     "draftAndPublish": true
@@ -12,18 +13,22 @@
   "pluginOptions": {},
   "attributes": {
     "title": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "slug": {
       "type": "uid",
-      "targetField": "title"
+      "targetField": "title",
+      "required": true
     },
     "excerpt": {
-      "type": "text"
+      "type": "text",
+      "required": true
     },
     "category": {
       "type": "enumeration",
-      "enum": ["HR", "Legal", "Talenta"]
+      "enum": ["HR", "Legal", "Talenta"],
+      "required": true
     },
     "readingTime": {
       "type": "string"
@@ -34,7 +39,41 @@
     "coverImage": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images", "files", "videos", "audios"]
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "coverImageAlt": {
+      "type": "string"
+    },
+    "coverImageCaption": {
+      "type": "string"
+    },
+    "imagePosition": {
+      "type": "string",
+      "default": "center 40%"
+    },
+    "authorName": {
+      "type": "string"
+    },
+    "authorRole": {
+      "type": "string"
+    },
+    "keyTakeaways": {
+      "type": "json"
+    },
+    "intro": {
+      "type": "json"
+    },
+    "sections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "article.section"
+    },
+    "closing": {
+      "type": "json"
+    },
+    "relatedSlugs": {
+      "type": "json"
     }
   }
 }

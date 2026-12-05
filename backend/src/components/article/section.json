@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_article_sections",
+  "info": {
+    "displayName": "Article Section",
+    "description": "Bagian artikel: heading, paragraf, dan poin opsional",
+    "icon": "layer-group"
+  },
+  "options": {},
+  "attributes": {
+    "sectionId": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "paragraphs": {
+      "type": "json"
+    },
+    "bullets": {
+      "type": "json"
+    }
+  }
+}
